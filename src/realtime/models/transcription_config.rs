@@ -15,6 +15,8 @@ use serde::{Deserialize, Serialize};
 pub struct TranscriptionConfig {
     #[serde(rename = "additional_vocab", skip_serializing_if = "Option::is_none")]
     pub additional_vocab: Option<Vec<models::VocabWord>>,
+    #[serde(rename = "conversation_config", skip_serializing_if = "Option::is_none")]
+    pub conversation_config: Option<Box<models::ConversationConfig>>,
     #[serde(rename = "diarization", skip_serializing_if = "Option::is_none")]
     pub diarization: Option<models::DiarizationConfig>,
     /// Request a specialized model based on 'language' but optimized for a particular field, e.g. \"finance\" or \"medical\".
@@ -40,12 +42,15 @@ pub struct TranscriptionConfig {
     pub speaker_change_sensitivity: Option<f32>,
     #[serde(rename = "speaker_diarization_config", skip_serializing_if = "Option::is_none")]
     pub speaker_diarization_config: Option<Box<models::SpeakerDiarizationConfig>>,
+    #[serde(rename = "transcript_filtering_config", skip_serializing_if = "Option::is_none")]
+    pub transcript_filtering_config: Option<Box<models::TranscriptFilteringConfig>>,
 }
 
 impl TranscriptionConfig {
     pub fn new(language: String) -> TranscriptionConfig {
         TranscriptionConfig {
             additional_vocab: None,
+            conversation_config: None,
             diarization: None,
             domain: None,
             enable_entities: None,
@@ -58,6 +63,7 @@ impl TranscriptionConfig {
             punctuation_overrides: None,
             speaker_change_sensitivity: None,
             speaker_diarization_config: None,
+            transcript_filtering_config: None,
         }
     }
 }
