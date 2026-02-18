@@ -31,6 +31,8 @@ pub struct TranscriptionConfig {
     pub punctuation_overrides: Option<Box<models::TranscriptionConfigPunctuationOverrides>>,
     #[serde(rename = "transcript_filtering_config", skip_serializing_if = "Option::is_none")]
     pub transcript_filtering_config: Option<Box<models::TranscriptionConfigTranscriptFilteringConfig>>,
+    #[serde(rename = "conversation_config", skip_serializing_if = "Option::is_none")]
+    pub conversation_config: Option<Box<models::TranscriptionConfigConversationConfig>>,
     /// Specify whether speaker or channel labels are added to the transcript. The default is `none`.   - **none**: no speaker or channel labels are added.   - **speaker**: speaker attribution is performed based on acoustic matching;              all input channels are mixed into a single stream for processing.   - **channel**: multiple input channels are processed individually and collated             into a single transcript.
     #[serde(rename = "diarization", skip_serializing_if = "Option::is_none")]
     pub diarization: Option<Diarization>,
@@ -57,6 +59,7 @@ impl TranscriptionConfig {
             additional_vocab: None,
             punctuation_overrides: None,
             transcript_filtering_config: None,
+            conversation_config: None,
             diarization: None,
             channel_diarization_labels: None,
             enable_entities: None,

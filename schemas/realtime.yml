@@ -366,6 +366,8 @@ components:
           "$ref": "#/components/schemas/PunctuationOverrides"
         transcript_filtering_config:
           "$ref": "#/components/schemas/TranscriptFilteringConfig"
+        conversation_config:
+          "$ref": "#/components/schemas/ConversationConfig"
 
       required:
         - language
@@ -378,6 +380,17 @@ components:
           type: boolean
           default: false
           description: "When set to true, removes disfluencies (e.g., 'um', 'uh', 'er') from the transcript output."
+
+    ConversationConfig:
+      type: object
+      description: Configuration for conversation transcription.
+      properties:
+        end_of_utterance_silence_trigger:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 2
+          description: "Allowed between 0 and 2 seconds. Setting to 0 seconds disables detection. This is the number of seconds of non-speech (silence) to wait before an end of utterance is identified. The default is 0.5 seconds."
 
     OperatingPoint:
       type: string

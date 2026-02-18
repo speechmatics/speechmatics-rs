@@ -68,6 +68,8 @@ pub mod transcription_config;
 pub use self::transcription_config::TranscriptionConfig;
 pub mod transcription_config_additional_vocab_inner;
 pub use self::transcription_config_additional_vocab_inner::TranscriptionConfigAdditionalVocabInner;
+pub mod transcription_config_conversation_config;
+pub use self::transcription_config_conversation_config::TranscriptionConfigConversationConfig;
 pub mod transcription_config_punctuation_overrides;
 pub use self::transcription_config_punctuation_overrides::TranscriptionConfigPunctuationOverrides;
 pub mod transcription_config_speaker_diarization_config;

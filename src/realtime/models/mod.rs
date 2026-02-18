@@ -10,6 +10,8 @@ pub mod audio_added;
 pub use self::audio_added::AudioAdded;
 pub mod audio_format;
 pub use self::audio_format::AudioFormat;
+pub mod conversation_config;
+pub use self::conversation_config::ConversationConfig;
 pub mod diarization_config;
 pub use self::diarization_config::DiarizationConfig;
 pub mod end_of_stream;
